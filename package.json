@@ -1,0 +1,14 @@
+{
+  "name": "jin.css-official-site-repo",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Spandan Mukherjee",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "jin.css": "^5.0.0"
+  }
+}

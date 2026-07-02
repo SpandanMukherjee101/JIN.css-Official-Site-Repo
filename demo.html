@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jin.CSS - The Ultimate CSS Framework</title>
+    <link rel="stylesheet" href="JIN.min.css">
+    <style>
+        /* Minimal custom styles for scroll animations */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .scroll-scale {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .scroll-scale.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .scroll-fade-left {
+            opacity: 0;
+            transform: translateX(-100px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .scroll-fade-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .scroll-fade-right {
+            opacity: 0;
+            transform: translateX(100px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .scroll-fade-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .rotate-slow {
+            animation: rotateSlow 20s linear infinite;
+        }
+        
+        @keyframes rotateSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        
+        @keyframes particle-float {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(50px);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-950 text-gray-50 overflow-x-hidden">
+    
+    <!-- Particle Background -->
+    <div id="particles" class="fixed inset-0 z-0 pointer-events-none"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 backdrop-blur-lg bg-gray-800 bg-opacity-80 border-b border-gray-800">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center font-bold text-xl">J</div>
+                    <span class="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text" style="-webkit-background-clip: text; -webkit-text-fill-color: transparent;">Jin.CSS</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#features" class="text-gray-300 hover:text-white transition-colors">Features</a>
+                    <a href="#showcase" class="text-gray-300 hover:text-white transition-colors">Showcase</a>
+                    <a href="#testimonials" class="text-gray-300 hover:text-white transition-colors">Testimonials</a>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="https://github.com/SpandanMukherjee101/JIN.css-Official-Repo" class="btn btn-outline btn-sm text-gray-300 hover:text-white" target="_blank" rel="noopener noreferrer">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                        GitHub
+                    </a>
+                    <a href="doc.html" class="btn btn-primary btn-sm">
+                        Documentation
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Animated gradient background -->
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-900 via-purple-900 to-pink-900 opacity-30"></div>
+        <div class="absolute inset-0 bg-gradient-to-tl from-cyan-900 via-blue-900 to-purple-900 opacity-30 animate-pulse"></div>
+        
+        <!-- Large decorative circles -->
+        <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 floating"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 floating" style="animation-delay: 2s"></div>
+        <div class="absolute top-1/3 right-1/3 w-64 h-64 bg-pink-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 floating" style="animation-delay: 4s"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center">
+                <div class="inline-block mt-6 mb-6 zoom-in">
+                    <div class="w-32 h-32 bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 rounded-3xl flex items-center justify-center text-6xl font-black shadow-2xl rotate-slow">
+                        J
+                    </div>
+                </div>
+                
+                <h1 class="text-6xl md:text-8xl font-black mb-6 slide-down">
+                    <span class="bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text" style="-webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                        The Future of CSS
+                    </span>
+                </h1>
+                
+                <p class="text-xl md:text-3xl text-white mb-8 max-w-3xl mx-auto fade-in-down mt-16" style="animation-delay: 0.2s">
+                    Build stunning, responsive interfaces with <span class="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text font-bold" style="-webkit-background-clip: text; -webkit-text-fill-color: transparent;">Jin.CSS</span> - 
+                    The most powerful utility-first CSS framework
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-10 justify-center items-center bounce-in" style="animation-delay: 0.4s">
+                    <a href="doc.html" class="btn btn-primary btn-lg shadow-xl hover:shadow-2xl hover:scale-105 transition-all">
+                        <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                        Get Started
+                    </a>
+                    <a href="https://github.com/SpandanMukherjee101/JIN.css-Official-Repo" class="btn btn-outline btn-lg border-2 border-gray-700 hover:border-blue-500 hover:scale-105 transition-all" target="_blank" rel="noopener noreferrer">
+                        <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                        View on GitHub
+                    </a>
+                </div>
+                
+                <div class="mt-12 mb-12 flex items-center justify-center space-x-8 text-sm text-white fade-in" style="animation-delay: 0.6s">
+                    <div class="flex items-center">
+                        <svg class="w-5 h-5 mr-2 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                        </svg>
+                        Free & Open Source
+                    </div>
+                    <div class="flex items-center">
+                        <svg class="w-5 h-5 mr-2 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                        </svg>
+                        Production Ready
+                    </div>
+                    <div class="flex items-center">
+                        <svg class="w-5 h-5 mr-2 text-purple-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                        </svg>
+                        No Dependencies
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 bounce">
+            <svg class="w-8 h-8 text-gray-400 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 bg-gray-900 bg-opacity-50 backdrop-blur-lg relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-blue-600 to-purple-600 opacity-10"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="text-center scroll-reveal">
+                    <div class="text-5xl font-black bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text mb-2" style="-webkit-background-clip: text; -webkit-text-fill-color: transparent;">50K+</div>
+                    <div class="text-white">Downloads</div>
+                </div>
+                <div class="text-center scroll-reveal" style="transition-delay: 0.1s">
+                    <div class="text-5xl font-black bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text mb-2" style="-webkit-background-clip: text; -webkit-text-fill-color: transparent;">1000+</div>
+                    <div class="text-white">Components</div>
+                </div>
+                <div class="text-center scroll-reveal" style="transition-delay: 0.2s">
+                    <div class="text-5xl font-black bg-gradient-to-r from-pink-400 to-red-400 bg-clip-text mb-2" style="-webkit-background-clip: text; -webkit-text-fill-color: transparent;">99%</div>
+                    <div class="text-white">Satisfaction</div>
+                </div>
+                <div class="text-center scroll-reveal" style="transition-delay: 0.3s">
+                    <div class="text-5xl font-black bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text mb-2" style="-webkit-background-clip: text; -webkit-text-fill-color: transparent;">24/7</div>
+                    <div class="text-white">Support</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-32 relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20 scroll-reveal">
+                <h2 class="text-5xl md:text-6xl font-black mb-6">
+                    <span class="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text" style="-webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                        Powerful Features
+                    </span>
+                </h2>
+                <p class="text-xl text-white max-w-2xl mx-auto">
+                    Everything you need to build modern, beautiful web applications
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="card scroll-scale bg-gradient-to-br from-gray-900 to-gray-800 border-gray-700 hover:shadow-2xl hover:scale-105 transition-all duration-300">
+                    <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Lightning Fast</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Optimized for performance with minimal CSS footprint. Load times that will blow your mind.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="card scroll-scale bg-gradient-to-br from-gray-900 to-gray-800 border-gray-700 hover:shadow-2xl hover:scale-105 transition-all duration-300" style="transition-delay: 0.1s">
+                    <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Fully Customizable</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Customize every aspect with CSS variables. Make it truly yours with unlimited possibilities.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="card scroll-scale bg-gradient-to-br from-gray-900 to-gray-800 border-gray-700 hover:shadow-2xl hover:scale-105 transition-all duration-300" style="transition-delay: 0.2s">
+                    <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-500 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Responsive Design</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Mobile-first approach with breakpoints that work everywhere. Perfect on any device.
+                    </p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="card scroll-scale bg-gradient-to-br from-gray-900 to-gray-800 border-gray-700 hover:shadow-2xl hover:scale-105 transition-all duration-300" style="transition-delay: 0.3s">
+                    <div class="w-16 h-16 bg-gradient-to-br from-orange-500 to-red-500 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Dark Mode Ready</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Built-in dark mode support with seamless transitions. Easy on the eyes, day or night.
+                    </p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="card scroll-scale bg-gradient-to-br from-gray-900 to-gray-800 border-gray-700 hover:shadow-2xl hover:scale-105 transition-all duration-300" style="transition-delay: 0.4s">
+                    <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-blue-500 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Modern Animations</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Smooth, beautiful animations out of the box. Bring your interfaces to life effortlessly.
+                    </p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="card scroll-scale bg-gradient-to-br from-gray-900 to-gray-800 border-gray-700 hover:shadow-2xl hover:scale-105 transition-all duration-300" style="transition-delay: 0.5s">
+                    <div class="w-16 h-16 bg-gradient-to-br from-pink-500 to-rose-500 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Utility Classes</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Thousands of utility classes for rapid development. Build anything without writing CSS.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Showcase Section -->
+    <section id="showcase" class="py-32 bg-gray-900 bg-opacity-50 backdrop-blur-lg relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-purple-900 to-blue-900 opacity-20"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-20 scroll-reveal">
+                <h2 class="text-5xl md:text-6xl font-black mb-6">
+                    <span class="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text" style="-webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                        Beautiful By Default
+                    </span>
+                </h2>
+                <p class="text-xl text-white max-w-2xl mx-auto">
+                    Components that look stunning without any extra effort
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Showcase Card 1 -->
+                <div class="scroll-fade-left">
+                    <div class="card bg-gradient-to-br from-blue-900 to-purple-900 border-blue-700 p-8 hover:scale-105 transition-transform duration-300">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-cyan-400 rounded-full mr-4"></div>
+                            <div>
+                                <h4 class="text-xl font-bold text-white">Modern Cards</h4>
+                                <p class="text-gray-400 text-sm">Beautiful gradient designs</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-4">
+                            Create stunning cards with built-in gradients, shadows, and animations. Perfect for any modern web application.
+                        </p>
+                        <div class="flex space-x-2">
+                            <span class="badge badge-primary">Responsive</span>
+                            <span class="badge badge-success">Animated</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Showcase Card 2 -->
+                <div class="scroll-fade-right">
+                    <div class="card bg-gradient-to-br from-purple-900 to-pink-900 border-purple-700 p-8 hover:scale-105 transition-transform duration-300">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-gradient-to-br from-purple-400 to-pink-400 rounded-full mr-4"></div>
+                            <div>
+                                <h4 class="text-xl font-bold text-white">Gradient Buttons</h4>
+                                <p class="text-gray-400 text-sm">Eye-catching CTAs</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-4">
+                            Buttons that demand attention with smooth hover effects and perfect accessibility. Make every click count.
+                        </p>
+                        <div class="flex space-x-2">
+                            <button class="btn btn-primary btn-sm">Primary</button>
+                            <button class="btn btn-secondary btn-sm">Secondary</button>
+                            <button class="btn btn-outline btn-sm">Outline</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Showcase Card 3 -->
+                <div class="scroll-fade-left">
+                    <div class="card bg-gradient-to-br from-green-900 to-emerald-900 border-green-700 p-8 hover:scale-105 transition-transform duration-300">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-emerald-400 rounded-full mr-4"></div>
+                            <div>
+                                <h4 class="text-xl font-bold text-white">Alert Components</h4>
+                                <p class="text-gray-400 text-sm">Clear messaging</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="alert alert-success">
+                                Success! Your operation completed.
+                            </div>
+                            <div class="alert alert-info">
+                                Info: New features are available.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Showcase Card 4 -->
+                <div class="scroll-fade-right">
+                    <div class="card bg-gradient-to-br from-orange-900 to-red-900 border-orange-700 p-8 hover:scale-105 transition-transform duration-300">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-gradient-to-br from-orange-400 to-red-400 rounded-full mr-4"></div>
+                            <div>
+                                <h4 class="text-xl font-bold text-white">Form Elements</h4>
+                                <p class="text-gray-400 text-sm">Beautiful inputs</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <input type="text" class="input" placeholder="Enter your email...">
+                            <input type="password" class="input" placeholder="Password...">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-32 relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20 scroll-reveal">
+                <h2 class="text-5xl md:text-6xl font-black mb-6">
+                    <span class="bg-gradient-to-r from-pink-400 to-orange-400 bg-clip-text" style="-webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                        Loved by Developers
+                    </span>
+                </h2>
+                <p class="text-xl text-white max-w-2xl mx-auto">
+                    Join thousands of developers building amazing things with Jin.CSS
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="card scroll-scale bg-gradient-to-br from-gray-900 to-gray-800 border-gray-700 hover:shadow-2xl transition-all duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full mr-4"></div>
+                        <div>
+                            <h4 class="font-bold text-white">Sarah Chen</h4>
+                            <p class="text-gray-400 text-sm">Frontend Developer</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed">
+                        "Jin.CSS has revolutionized my workflow. I can build beautiful interfaces in half the time!"
+                    </p>
+                    <div class="flex mt-4 text-yellow-400">
+                        ★★★★★
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="card scroll-scale bg-gradient-to-br from-gray-900 to-gray-800 border-gray-700 hover:shadow-2xl transition-all duration-300" style="transition-delay: 0.1s">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full mr-4"></div>
+                        <div>
+                            <h4 class="font-bold text-white">Marcus Rodriguez</h4>
+                            <p class="text-gray-400 text-sm">UI/UX Designer</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed">
+                        "The best CSS framework I've ever used. Beautiful defaults and endless customization options."
+                    </p>
+                    <div class="flex mt-4 text-yellow-400">
+                        ★★★★★
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="card scroll-scale bg-gradient-to-br from-gray-900 to-gray-800 border-gray-700 hover:shadow-2xl transition-all duration-300" style="transition-delay: 0.2s">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-500 rounded-full mr-4"></div>
+                        <div>
+                            <h4 class="font-bold text-white">Aisha Patel</h4>
+                            <p class="text-gray-400 text-sm">Full Stack Engineer</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed">
+                        "Performance is incredible and the animations are smooth as butter. Highly recommend!"
+                    </p>
+                    <div class="flex mt-4 text-yellow-400">
+                        ★★★★★
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-32 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-900 via-purple-900 to-pink-900 opacity-50"></div>
+        <div class="absolute inset-0 bg-gradient-to-tl from-cyan-900 via-blue-900 to-purple-900 opacity-30"></div>
+        
+        <!-- Decorative elements -->
+        <div class="absolute top-0 left-0 w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 floating"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 floating" style="animation-delay: 2s"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center scroll-reveal">
+                <h2 class="text-5xl md:text-7xl font-black mb-6">
+                    <span class="bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text" style="-webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                        Ready to Build?
+                    </span>
+                </h2>
+                <p class="text-xl md:text-2xl text-white mb-12 max-w-3xl mx-auto">
+                    Join thousands of developers creating amazing experiences with Jin.CSS
+                </p>
+                <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                    <a href="doc.html" class="btn btn-primary btn-lg shadow-2xl hover:shadow-blue-500/50 hover:scale-110 transition-all">
+                        <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                        Read Documentation
+                    </a>
+                    <a href="https://github.com/SpandanMukherjee101/JIN.css-Official-Repo" class="btn btn-outline btn-lg border-2 border-gray-600 hover:border-purple-500 hover:scale-110 transition-all shadow-2xl" target="_blank" rel="noopener noreferrer">
+                        <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                        Star on GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-gray-900 border-t border-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center space-x-2 mb-4 md:mb-0">
+                    <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center font-bold">J</div>
+                    <span class="text-xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text" style="-webkit-background-clip: text; -webkit-text-fill-color: transparent;">Jin.CSS</span>
+                </div>
+                <div class="text-gray-400 text-sm mb-4 md:mb-0">
+                    © 2026 Jin.CSS. Built with love and code.
+                </div>
+                <div class="flex space-x-6">
+                    <a href="https://github.com/SpandanMukherjee101/JIN.css-Official-Repo" class="text-gray-400 hover:text-white transition-colors" target="_blank" rel="noopener noreferrer">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                    </a>
+                    <!--
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"></path>
+                        </svg>
+                    </a>
+                    <a href="doc.html" class="text-gray-400 hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </a>
+                    -->
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all scroll reveal elements
+        document.querySelectorAll('.scroll-reveal, .scroll-scale, .scroll-fade-left, .scroll-fade-right').forEach((el) => {
+            observer.observe(el);
+        });
+
+        // Particle system
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            
+            const size = Math.random() * 4 + 2;
+            const startX = Math.random() * window.innerWidth;
+            const duration = Math.random() * 10 + 15;
+            const delay = Math.random() * 5;
+            
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = startX + 'px';
+            particle.style.bottom = '0px';
+            particle.style.background = `rgba(${Math.random() * 100 + 155}, ${Math.random() * 100 + 155}, 255, ${Math.random() * 0.5 + 0.3})`;
+            particle.style.animation = `particle-float ${duration}s ease-in ${delay}s infinite`;
+            
+            document.getElementById('particles').appendChild(particle);
+            
+            // Remove particle after animation
+            setTimeout(() => {
+                particle.remove();
+            }, (duration + delay) * 1000);
+        }
+
+        // Create particles periodically
+        setInterval(createParticle, 500);
+        
+        // Create initial particles
+        for (let i = 0; i < 20; i++) {
+            setTimeout(createParticle, i * 100);
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

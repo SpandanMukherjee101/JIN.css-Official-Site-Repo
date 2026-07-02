@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docu-Smith: JIN.css Master Showcase</title>
+    <!-- STRICT CONSTRAINT: Linking ONLY the uploaded library -->
+    <link rel="stylesheet" href="JIN.min.css">
+    <style>
+        /* Minimal custom CSS solely for the "Active" state of demo buttons */
+        .demo-btn-active {
+            background-color: var(--gray-100);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        [data-theme="dark"] .demo-btn-active {
+            background-color: var(--gray-800);
+        }
+
+        .slide-in-left {
+            animation: slideInLeft 1s ease-in-out 1;
+        }
+
+        .slide-in-right {
+            animation: slideInRight 1s ease-in-out 1;
+        }
+
+        @keyframes slideInLeft {
+            0% {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInRight {
+            0% {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 transition-colors duration-300 dark:bg-gray-950 dark:text-gray-100 font-sans antialiased">
+
+    <!-- NAVBAR -->
+    <!-- Added 'gap-4' to prevent collision between title and button -->
+    <nav class="fixed top-0 inset-x-0 z-50 bg-white/80 backdrop-blur border-b border-gray-200 dark:bg-gray-900/80 dark:border-gray-800">
+        <div class="container mx-auto flex justify-between items-center p-4 gap-4">
+            <div class="flex items-center gap-3">
+                <div class="h-8 w-8 rounded bg-gradient-to-tr from-primary via-purple-500 to-secondary pulse"></div>
+                <span class="font-bold text-xl tracking-tight whitespace-nowrap">JIN.css <span class="text-primary font-normal">Hub</span></span>
+            </div>
+            <button id="themeToggle" class="btn btn-outline btn-sm rounded-full whitespace-nowrap">
+                Toggle Theme
+            </button>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="container mx-auto px-4 mt-24 mb-20">
+        
+        <!-- HERO -->
+        <header class="text-center mb-16">
+            <!-- FIXED: Removed text-transparent/bg-clip-text to ensure visibility -->
+            <h1 class="text-4xl md:text-6xl font-black mb-6 text-gray-900 bg-gradient-to-r from-primary to-purple-600 dark:text-white pb-2">
+                The <span class="text-primary">Kinetic</span> Style Guide
+            </h1>
+            <p class="text-xl text-secondary dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
+                Complete documentation for the <code class="bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded text-sm text-primary font-mono border border-gray-200 dark:border-gray-700">JIN.css</code> system.
+            </p>
+        </header>
+
+        <!-- PART 1: INTERACTIVE LAB -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-24">
+            
+            <!-- SECTION A: COMPONENTS -->
+            <div class="lg:col-span-5 space-y-8">
+                
+                <!-- Buttons Card -->
+                <div class="card bg-white dark:bg-gray-900">
+                    <div class="card-header flex justify-between items-center">
+                        <span>Button Factory</span>
+                        <span class="badge badge-primary font-mono">.btn</span>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap gap-2">
+                            <button class="btn btn-primary">Primary</button>
+                            <button class="btn btn-secondary">Secondary</button>
+                            <button class="btn btn-danger">Danger</button>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button class="btn btn-outline">Outline</button>
+                            <button class="btn btn-primary btn-sm">Small</button>
+                            <button class="btn btn-primary btn-lg">Large</button>
+                        </div>
+                        <button class="btn btn-primary w-full disabled:opacity-50 cursor-not-allowed" disabled>Disabled State</button>
+                    </div>
+                </div>
+
+                <!-- Feedback Card -->
+                <div class="card bg-white dark:bg-gray-900">
+                    <div class="card-header">Feedback Signals</div>
+                    <div class="space-y-4">
+                        <div class="alert alert-info shadow-sm">
+                            <strong>Info:</strong> System functional.
+                        </div>
+                        <div class="alert alert-success shadow-sm">
+                            <strong>Success:</strong> Compilation complete.
+                        </div>
+                        <div class="alert alert-danger shadow-sm">
+                            <strong>Danger:</strong> Critical error in reactor.
+                        </div>
+                        <div class="divider"></div>
+                        <div class="flex gap-2">
+                            <span class="badge badge-primary">v5.0.0</span>
+                            <span class="badge badge-success">Stable</span>
+                            <span class="badge badge-danger">Hotfix</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Forms Card -->
+                <div class="card bg-white dark:bg-gray-900">
+                    <div class="card-header">Input Fields</div>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-1 text-gray-700 dark:text-gray-300">Username</label>
+                            <input type="text" class="input focus:ring-2 focus:ring-primary" placeholder="Enter handle...">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1 text-gray-700 dark:text-gray-300">System Status</label>
+                            <select class="input focus:ring-2 focus:ring-primary">
+                                <option>Active</option>
+                                <option>Offline</option>
+                                <option>Maintenance</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- SECTION B: ANIMATION PLAYGROUND -->
+            <div class="lg:col-span-7 sticky top-24 z-10">
+                <div class="card bg-white dark:bg-gray-900 border-2 border-primary border-opacity-20 shadow-2xl overflow-hidden ring-1 ring-black ring-opacity-5">
+                    <div class="card-header border-b border-gray-100 dark:border-gray-800 pb-4 mb-4 flex justify-between items-center">
+                        <span>Motion Laboratory</span>
+                        <div class="flex gap-2">
+                            <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                        </div>
+                    </div>
+
+                    <!-- The Test Subject -->
+                    <div class="h-80 bg-gray-50 dark:bg-gray-950 rounded-lg border-2 border-dashed border-gray-200 dark:border-gray-800 flex items-center justify-center relative overflow-hidden mb-6 group">
+                        <!-- Grid Background Pattern -->
+                        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                        
+                        <!-- The Object -->
+                        <div id="testSubject" class="w-32 h-32 bg-gradient-to-br from-primary to-blue-600 rounded-2xl shadow-xl flex items-center justify-center text-white font-bold text-2xl relative z-10 transition-all duration-300 select-none">
+                            <div class="absolute inset-0 bg-white opacity-0 rounded-2xl"></div>
+                            <span class="drop-shadow-md">BOX</span>
+                        </div>
+                    </div>
+
+                    <!-- Controls Grid -->
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                        <!-- Loops -->
+                        <div class="col-span-full text-xs font-bold text-secondary uppercase tracking-wider mb-1 mt-2">Continuous Loops</div>
+                        <button onclick="toggleLoop('spin', this)" class="btn btn-outline btn-sm justify-between group transition-all">
+                            Spin <span class="w-2 h-2 rounded-full bg-success opacity-0 transition-opacity indicator"></span>
+                        </button>
+                        <!-- Added ID for auto-selection -->
+                        <button id="btn-pulse" onclick="toggleLoop('pulse', this)" class="btn btn-outline btn-sm justify-between group transition-all">
+                            Pulse <span class="w-2 h-2 rounded-full bg-success opacity-0 transition-opacity indicator"></span>
+                        </button>
+                        <button onclick="toggleLoop('bounce', this)" class="btn btn-outline btn-sm justify-between group transition-all">
+                            Bounce <span class="w-2 h-2 rounded-full bg-success opacity-0 transition-opacity indicator"></span>
+                        </button>
+
+                        <!-- One-Shots -->
+                        <div class="col-span-full text-xs font-bold text-secondary uppercase tracking-wider mb-1 mt-2">One-Shot Triggers</div>
+                        <button onclick="triggerOnce('slide-up')" class="btn btn-secondary btn-sm hover:bg-gray-700 transition-colors">Slide Up</button>
+                        
+                        <!-- Directional Slides -->
+                        <button onclick="triggerOnce('slide-down')" class="btn btn-secondary btn-sm hover:bg-gray-700 transition-colors">Slide Down</button>
+                        <button onclick="triggerOnce('slide-in-right')" class="btn btn-secondary btn-sm hover:bg-gray-700 transition-colors">Slide Right</button>
+                        <button onclick="triggerOnce('slide-in-left')" class="btn btn-secondary btn-sm hover:bg-gray-700 transition-colors">Slide Left</button>
+                        
+                        <!-- Resets -->
+                        <div class="col-span-full border-t border-gray-100 dark:border-gray-800 my-2"></div>
+                        <button onclick="resetSubject()" class="btn btn-danger btn-sm w-full col-span-full font-bold tracking-wide">EMERGENCY RESET</button>
+                    </div>
+                </div>
+                
+                <!-- Code Snippet Output -->
+                <div class="mt-4 p-4 rounded-lg bg-gray-900 text-gray-200 font-mono text-sm overflow-x-auto shadow-inner border border-gray-800">
+                    <div class="text-xs text-gray-500 mb-1 uppercase tracking-wider">Live Class List</div>
+                    <code id="codeOutput" class="text-primary break-all"></code>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- PART 2: ATOMIC REFERENCE MODULE (FULL SPECTRUM) -->
+        <div class="space-y-20 border-t border-gray-200 dark:border-gray-800 pt-20">
+
+            <!-- 1. COLOR MATRIX -->
+            <section>
+                <div class="flex items-center gap-4 mb-8">
+                    <span class="w-2 h-10 bg-blue-500 rounded-full"></span>
+                    <div>
+                        <h2 class="text-3xl font-bold">Color Matrix</h2>
+                        <p class="text-secondary dark:text-gray-400">All 9 Families (50-950).</p>
+                    </div>
+                </div>
+                
+                <div class="card bg-white dark:bg-gray-900 overflow-hidden">
+                    <div class="space-y-10">
+                        
+                        <!-- ROW 1 -->
+                        <div>
+                            <h3 class="text-sm font-bold text-secondary uppercase mb-3 tracking-widest">Gray Scale</h3>
+                            <div class="grid grid-cols-11 gap-1 text-[10px] font-mono text-center">
+                                <div class="space-y-1"><div class="h-8 w-full rounded bg-gray-50 border border-gray-200"></div><span>50</span></div>
+                                <div class="space-y-1"><div class="h-8 w-full rounded bg-gray-100"></div><span>100</span></div>
+                                <div class="space-y-1"><div class="h-8 w-full rounded bg-gray-200"></div><span>200</span></div>
+                                <div class="space-y-1"><div class="h-8 w-full rounded bg-gray-300"></div><span>300</span></div>
+                                <div class="space-y-1"><div class="h-8 w-full rounded bg-gray-400"></div><span>400</span></div>
+                                <div class="space-y-1"><div class="h-8 w-full rounded bg-gray-500 text-white flex items-center justify-center">500</div></div>
+                                <div class="space-y-1"><div class="h-8 w-full rounded bg-gray-600"></div><span>600</span></div>
+                                <div class="space-y-1"><div class="h-8 w-full rounded bg-gray-700"></div><span>700</span></div>
+                                <div class="space-y-1"><div class="h-8 w-full rounded bg-gray-800"></div><span>800</span></div>
+                                <div class="space-y-1"><div class="h-8 w-full rounded bg-gray-900"></div><span>900</span></div>
+                                <div class="space-y-1"><div class="h-8 w-full rounded bg-gray-950"></div><span>950</span></div>
+                            </div>
+                        </div>
+
+                        <!-- ROW 2: PRIMARY SET -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                             <!-- Blue -->
+                             <div>
+                                <h3 class="text-sm font-bold text-blue-500 uppercase mb-3 tracking-widest">Blue</h3>
+                                <div class="grid grid-cols-11 gap-1 text-[10px] font-mono text-center">
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-blue-50 border border-blue-100"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-blue-100"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-blue-200"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-blue-300"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-blue-400"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-blue-500"></div><span class="text-xs">500</span></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-blue-600"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-blue-700"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-blue-800"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-blue-900"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-blue-950"></div></div>
+                                </div>
+                            </div>
+                            <!-- Red -->
+                            <div>
+                                <h3 class="text-sm font-bold text-red-500 uppercase mb-3 tracking-widest">Red</h3>
+                                <div class="grid grid-cols-11 gap-1 text-[10px] font-mono text-center">
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-red-50 border border-red-100"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-red-100"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-red-200"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-red-300"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-red-400"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-red-500"></div><span class="text-xs">500</span></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-red-600"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-red-700"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-red-800"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-red-900"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-red-950"></div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ROW 3: SECONDARY SET -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <!-- Green -->
+                            <div>
+                                <h3 class="text-sm font-bold text-green-500 uppercase mb-3 tracking-widest">Green</h3>
+                                <div class="grid grid-cols-11 gap-1 text-[10px] font-mono text-center">
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-green-50 border border-green-100"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-green-100"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-green-200"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-green-300"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-green-400"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-green-500"></div><span class="text-xs">500</span></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-green-600"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-green-700"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-green-800"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-green-900"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-green-950"></div></div>
+                                </div>
+                            </div>
+                            <!-- Purple -->
+                            <div>
+                                <h3 class="text-sm font-bold text-purple-500 uppercase mb-3 tracking-widest">Purple</h3>
+                                <div class="grid grid-cols-11 gap-1 text-[10px] font-mono text-center">
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-purple-50 border border-purple-100"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-purple-100"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-purple-200"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-purple-300"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-purple-400"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-purple-500"></div><span class="text-xs">500</span></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-purple-600"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-purple-700"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-purple-800"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-purple-900"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-purple-950"></div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                         <!-- ROW 4: TERTIARY SET -->
+                         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <!-- Yellow -->
+                            <div>
+                                <h3 class="text-sm font-bold text-yellow-500 uppercase mb-3 tracking-widest">Yellow</h3>
+                                <div class="grid grid-cols-11 gap-1 text-[10px] font-mono text-center">
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-yellow-50 border border-yellow-100"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-yellow-100"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-yellow-200"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-yellow-300"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-yellow-400"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-yellow-500"></div><span class="text-xs">500</span></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-yellow-600"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-yellow-700"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-yellow-800"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-yellow-900"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-yellow-950"></div></div>
+                                </div>
+                            </div>
+                            <!-- Orange -->
+                            <div>
+                                <h3 class="text-sm font-bold text-orange-500 uppercase mb-3 tracking-widest">Orange</h3>
+                                <div class="grid grid-cols-11 gap-1 text-[10px] font-mono text-center">
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-orange-50 border border-orange-100"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-orange-100"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-orange-200"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-orange-300"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-orange-400"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-orange-500"></div><span class="text-xs">500</span></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-orange-600"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-orange-700"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-orange-800"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-orange-900"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-orange-950"></div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ROW 5: QUATERNARY SET -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <!-- Pink -->
+                            <div>
+                                <h3 class="text-sm font-bold text-pink-500 uppercase mb-3 tracking-widest">Pink</h3>
+                                <div class="grid grid-cols-11 gap-1 text-[10px] font-mono text-center">
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-pink-50 border border-pink-100"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-pink-100"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-pink-200"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-pink-300"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-pink-400"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-pink-500"></div><span class="text-xs">500</span></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-pink-600"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-pink-700"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-pink-800"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-pink-900"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-pink-950"></div></div>
+                                </div>
+                            </div>
+                            <!-- Cyan -->
+                            <div>
+                                <h3 class="text-sm font-bold text-cyan-500 uppercase mb-3 tracking-widest">Cyan</h3>
+                                <div class="grid grid-cols-11 gap-1 text-[10px] font-mono text-center">
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-cyan-50 border border-cyan-100"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-cyan-100"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-cyan-200"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-cyan-300"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-cyan-400"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-cyan-500"></div><span class="text-xs">500</span></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-cyan-600"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-cyan-700"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-cyan-800"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-cyan-900"></div></div>
+                                    <div class="space-y-1"><div class="h-8 w-full rounded bg-cyan-950"></div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. SPACING SCALE -->
+            <section>
+                <div class="flex items-center gap-4 mb-8">
+                    <span class="w-2 h-10 bg-purple-500 rounded-full"></span>
+                    <div>
+                        <h2 class="text-3xl font-bold">Spacing Rhythm</h2>
+                        <p class="text-secondary dark:text-gray-400">Margins/Paddings (m-*, p-*). <span class="text-xs bg-gray-100 dark:bg-gray-800 p-1 rounded">Includes Intermediates</span></p>
+                    </div>
+                </div>
+
+                <div class="card bg-white dark:bg-gray-900">
+                    <div class="space-y-4 font-mono text-xs">
+                        <div class="flex items-center group hover:bg-gray-50 dark:hover:bg-gray-800 p-2 rounded">
+                            <span class="w-12 text-secondary text-right pr-4">0-4</span>
+                            <div class="flex gap-1">
+                                <div class="bg-primary h-4 w-0" title="0"></div>
+                                <div class="bg-primary h-4 w-1 rounded-r opacity-25" title="1"></div>
+                                <div class="bg-primary h-4 w-2 rounded-r opacity-50" title="2"></div>
+                                <div class="bg-primary h-4 w-4 rounded-r" title="4"></div>
+                            </div>
+                            <span class="ml-4 text-secondary">Base cluster</span>
+                        </div>
+                        <!-- Expanded Intermediates -->
+                         <div class="flex items-center group hover:bg-gray-50 dark:hover:bg-gray-800 p-2 rounded">
+                            <span class="w-12 text-secondary text-right pr-4">8</span>
+                            <div class="bg-primary h-4 w-8 rounded-r transition-all duration-300 group-hover:bg-purple-500"></div>
+                            <span class="ml-2 text-secondary opacity-50">2rem</span>
+                        </div>
+                        <div class="flex items-center group hover:bg-gray-50 dark:hover:bg-gray-800 p-2 rounded">
+                            <span class="w-12 text-secondary text-right pr-4">12</span>
+                            <div class="bg-primary h-4 w-12 rounded-r transition-all duration-300 group-hover:bg-purple-500"></div>
+                            <span class="ml-2 text-secondary opacity-50">3rem</span>
+                        </div>
+                        <div class="flex items-center group hover:bg-gray-50 dark:hover:bg-gray-800 p-2 rounded">
+                            <span class="w-12 text-secondary text-right pr-4">16</span>
+                            <div class="bg-primary h-4 w-16 rounded-r transition-all duration-300 group-hover:bg-purple-500"></div>
+                            <span class="ml-2 text-secondary opacity-50">4rem</span>
+                        </div>
+                        <div class="flex items-center group hover:bg-gray-50 dark:hover:bg-gray-800 p-2 rounded">
+                            <span class="w-12 text-secondary text-right pr-4">20</span>
+                            <div class="bg-primary h-4 w-20 rounded-r transition-all duration-300 group-hover:bg-purple-500"></div>
+                            <span class="ml-2 text-secondary opacity-50">5rem</span>
+                        </div>
+                        <div class="flex items-center group hover:bg-gray-50 dark:hover:bg-gray-800 p-2 rounded">
+                            <span class="w-12 text-secondary text-right pr-4">24</span>
+                            <div class="bg-primary h-4 w-24 rounded-r transition-all duration-300 group-hover:bg-purple-500"></div>
+                            <span class="ml-2 text-secondary opacity-50">6rem</span>
+                        </div>
+                        <div class="flex items-center group hover:bg-gray-50 dark:hover:bg-gray-800 p-2 rounded">
+                            <span class="w-12 text-secondary text-right pr-4">32</span>
+                            <div class="bg-primary h-4 w-32 rounded-r transition-all duration-300 group-hover:bg-purple-500"></div>
+                            <span class="ml-2 text-secondary opacity-50">8rem</span>
+                        </div>
+                        <div class="flex items-center group hover:bg-gray-50 dark:hover:bg-gray-800 p-2 rounded">
+                            <span class="w-12 text-secondary text-right pr-4">40</span>
+                            <div class="bg-primary h-4 w-40 rounded-r transition-all duration-300 group-hover:bg-purple-500"></div>
+                            <span class="ml-2 text-secondary opacity-50">10rem</span>
+                        </div>
+                        <div class="flex items-center group hover:bg-gray-50 dark:hover:bg-gray-800 p-2 rounded">
+                            <span class="w-12 text-secondary text-right pr-4">48</span>
+                            <div class="bg-primary h-4 w-48 rounded-r transition-all duration-300 group-hover:bg-purple-500"></div>
+                            <span class="ml-2 text-secondary opacity-50">12rem</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. TYPOGRAPHY -->
+            <section>
+                 <div class="flex items-center gap-4 mb-8">
+                    <span class="w-2 h-10 bg-green-500 rounded-full"></span>
+                    <div>
+                        <h2 class="text-3xl font-bold">Typography</h2>
+                        <p class="text-secondary dark:text-gray-400">Font size scale.</p>
+                    </div>
+                </div>
+                <div class="card bg-white dark:bg-gray-900">
+                    <div class="space-y-8">
+                        <div class="flex items-baseline gap-8 border-b border-gray-100 dark:border-gray-800 pb-4">
+                            <span class="text-xs font-mono text-secondary w-20 shrink-0 text-right">text-xs</span>
+                            <p class="text-xs">The quick brown fox jumps over the lazy dog.</p>
+                        </div>
+                        <div class="flex items-baseline gap-8 border-b border-gray-100 dark:border-gray-800 pb-4">
+                            <span class="text-xs font-mono text-secondary w-20 shrink-0 text-right">text-sm</span>
+                            <p class="text-sm">The quick brown fox jumps over the lazy dog.</p>
+                        </div>
+                        <div class="flex items-baseline gap-8 border-b border-gray-100 dark:border-gray-800 pb-4">
+                            <span class="text-xs font-mono text-secondary w-20 shrink-0 text-right">text-base</span>
+                            <p class="text-base">The quick brown fox jumps over the lazy dog.</p>
+                        </div>
+                        <div class="flex items-baseline gap-8 border-b border-gray-100 dark:border-gray-800 pb-4">
+                            <span class="text-xs font-mono text-secondary w-20 shrink-0 text-right">text-lg</span>
+                            <p class="text-lg">The quick brown fox jumps over the lazy dog.</p>
+                        </div>
+                        <div class="flex items-baseline gap-8 border-b border-gray-100 dark:border-gray-800 pb-4">
+                            <span class="text-xs font-mono text-secondary w-20 shrink-0 text-right">text-xl</span>
+                            <p class="text-xl">The quick brown fox jumps over the lazy dog.</p>
+                        </div>
+                        <div class="flex items-baseline gap-8 border-b border-gray-100 dark:border-gray-800 pb-4">
+                            <span class="text-xs font-mono text-secondary w-20 shrink-0 text-right">text-2xl</span>
+                            <p class="text-2xl">The quick brown fox jumps.</p>
+                        </div>
+                        <div class="flex items-baseline gap-8 border-b border-gray-100 dark:border-gray-800 pb-4">
+                            <span class="text-xs font-mono text-secondary w-20 shrink-0 text-right">text-4xl</span>
+                            <p class="text-4xl">The quick brown fox.</p>
+                        </div>
+                         <div class="flex items-baseline gap-8 border-b border-gray-100 dark:border-gray-800 pb-4">
+                            <span class="text-xs font-mono text-secondary w-20 shrink-0 text-right">text-6xl</span>
+                            <p class="text-6xl">The quick fox.</p>
+                        </div>
+                         <div class="flex items-baseline gap-8">
+                            <span class="text-xs font-mono text-secondary w-20 shrink-0 text-right">text-8xl</span>
+                            <p class="text-8xl">The fox.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 py-12 mt-auto">
+        <div class="container mx-auto text-center px-4">
+            <p class="text-xs text-gray-400">Strictly utilizing <code class="font-mono">JIN.css</code> classes.</p>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVITY SCRIPT -->
+    <script>
+        const subject = document.getElementById('testSubject');
+        const codeOutput = document.getElementById('codeOutput');
+        const themeBtn = document.getElementById('themeToggle');
+        const pulseBtn = document.getElementById('btn-pulse'); // Reference to pulse button
+        const html = document.documentElement;
+
+        const baseClasses = "w-32 h-32 bg-gradient-to-br from-primary to-blue-600 rounded-2xl shadow-xl flex items-center justify-center text-white font-bold text-2xl relative z-10 transition-all duration-300 select-none";
+
+        // --- Theme Logic ---
+        themeBtn.addEventListener('click', () => {
+            if (html.getAttribute('data-theme') === 'dark') {
+                html.removeAttribute('data-theme');
+            } else {
+                html.setAttribute('data-theme', 'dark');
+            }
+        });
+
+        // --- Animation Logic ---
+
+        function updateCodeDisplay() {
+            const currentClasses = subject.className.replace(baseClasses, '').trim();
+            codeOutput.innerText = `<div class="${currentClasses} ...">`;
+        }
+
+        function resetSubject() {
+            subject.className = baseClasses;
+            document.querySelectorAll('.btn-outline').forEach(btn => {
+                btn.classList.remove('demo-btn-active');
+                const indicator = btn.querySelector('.indicator');
+                if(indicator) indicator.classList.add('opacity-0');
+            });
+            updateCodeDisplay();
+        }
+
+        function toggleLoop(animClass, btn) {
+            if (subject.classList.contains(animClass)) {
+                subject.classList.remove(animClass);
+                btn.classList.remove('demo-btn-active');
+                btn.querySelector('.indicator').classList.add('opacity-0');
+            } else {
+                resetSubject(); 
+                subject.classList.add(animClass);
+                btn.classList.add('demo-btn-active');
+                btn.querySelector('.indicator').classList.remove('opacity-0');
+            }
+            updateCodeDisplay();
+        }
+
+        function triggerOnce(animClass) {
+            resetSubject();
+            void subject.offsetWidth;
+            subject.classList.add(animClass);
+            updateCodeDisplay();
+            setTimeout(() => {
+                subject.classList.remove(animClass);
+                updateCodeDisplay();
+            }, 1000);
+        }
+
+        updateCodeDisplay();
+        
+        window.addEventListener('load', () => {
+            if(pulseBtn) {
+                toggleLoop('pulse', pulseBtn);
+            }
+        });
+    </script>
+</body>
+</html>
